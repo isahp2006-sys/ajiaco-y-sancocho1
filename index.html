@@ -40,13 +40,8 @@
     }
 
     function avanzar() {
-      if (paso < secuencia.length - 1) {
-        mostrarPaso(paso + 1);
-      } else {
-        // En la última imagen, tocar la pantalla vuelve a reproducir el audio
-        try { audio.currentTime = 0; } catch (e) {}
-        audio.play().catch(() => {});
-      }
+      // Al llegar a la última imagen, vuelve a empezar desde la primera
+      mostrarPaso((paso + 1) % secuencia.length);
     }
 
     escena.addEventListener('click', avanzar);
