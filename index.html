@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ajiaco y Sancocho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="escena" id="escena" tabindex="0" aria-label="Toca la pantalla para continuar">
+    <img class="foto" id="foto" alt="" hidden>
+  </main>
+
+  <audio id="audio" preload="auto">
+    <source id="fuente" type="audio/mp4">
+  </audio>
+
+  <script>
+    // Orden de imágenes y audios de esta página (rutas dentro de esta carpeta)
+    const secuencia = [
+      { imagen: 'IMG/ajiaco.jpeg', alt: 'Ajiaco', audio: 'AUDIO/02.mp4' },
+      { imagen: 'IMG/sancocho.jpeg', alt: 'Sancocho', audio: 'AUDIO/03.mp4' }
+    ];
+
+    const escena = document.getElementById('escena');
+    const foto = document.getElementById('foto');
+    const audio = document.getElementById('audio');
+    const fuente = document.getElementById('fuente');
+    let paso = -1;
+
+    function mostrarPaso(indice) {
+      paso = indice;
+      const item = secuencia[paso];
+      foto.src = item.imagen;
+      foto.alt = item.alt;
+      foto.hidden = false;
+      fuente.src = item.audio;
+      audio.load();
+      audio.play().catch(() => {});
+    }
+
+    function avanzar() {
+      if (paso < secuencia.length - 1) {
+        mostrarPaso(paso + 1);
+      } else {
+        // En la última imagen, tocar la pantalla vuelve a reproducir el audio
+        try { audio.currentTime = 0; } catch (e) {}
+        audio.play().catch(() => {});
+      }
+    }
+
+    escena.addEventListener('click', avanzar);
+    escena.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        avanzar();
+      }
+    });
+  </script>
+</body>
+</html>
